@@ -1,9 +1,13 @@
 /*********************************************************************
  * @file  Apllication.cpp
- * @author <mettre l'adresse mail ou nom prenom>
+ * @author Adrien BORSATO / Merlin BERGON
  * @brief Fichier source de l'application
  *********************************************************************/
+#include <Arduino.h>
 #include "Application.h"
+#include "Capteur.h"
+
+Potentiometre conso(A0); // création objet potentiomètre
 
 
 Application::Application()
@@ -20,13 +24,13 @@ Application::~Application()
 
 void Application::init(void)
 {
-  // Code
-    ;
+  Serial.begin(115200);
 }
 
 
 void Application::run(void)
 {
-  // Code
-    ;
+  conso.lire();
+  Serial.println(conso.getValeur());
+  delay(300);
 }
