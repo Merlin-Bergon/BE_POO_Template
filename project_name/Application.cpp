@@ -7,8 +7,9 @@
 #include "Application.h"
 #include "Capteur.h"
 
-Potentiometre conso(A0); // création objet potentiomètre
-
+//Potentiometre conso(A0); // création objet potentiomètre
+CapteurLumiere prodSol(A0);
+Ultrason niveau(D5);
 
 Application::Application()
 {
@@ -30,7 +31,18 @@ void Application::init(void)
 
 void Application::run(void)
 {
-  conso.lire();
-  Serial.println(conso.getValeur());
+  /*prodSol.lire();
+  Serial.println(prodSol.getValeur());
+  delay(300);*/
+
+  try
+  {
+    niveau.lire();
+    Serial.println(niveau.getValeur());
+  }
+  catch (int e)
+  {
+    Serial.println("Erreur capteur niveau");
+  }
   delay(300);
 }

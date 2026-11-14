@@ -8,14 +8,18 @@
 #include "Capteur.h"
 
 // Distances mesurées par l'ultrason en cm, à ajuster sur la maquette
-#define DISTANCE_VIDE  15   // reservoir vide
+#define DISTANCE_VIDE  30   // reservoir vide
 #define DISTANCE_PLEIN  5   // reservoir plein
+
+// Si le capteur de niveau renvoie une mauvaise mesure ou est débranché
+#define ERREUR_NIVEAU 1
 
 // Valeurs lues en réel avec analogRead
 #define POTENTIOMETRE_MIN  9
 #define POTENTIOMETRE_MAX  1024
 #define LUMIERE_MIN        12
 #define LUMIERE_MAX        754
+
 
 
 //---------------------------- Capteur ----------------------------//
@@ -71,5 +75,10 @@ void Ultrason::lire()
 {
   Ultrasonic capteur(broche);
   long distance = capteur.MeasureInCentimeters();
+  
+  if (distance == 0 || distance > DISTANCE_VIDE)
+  {
+    throw ERREUR_NIVEAU; // arret de la fonction, renvoie au catch
+  } 
   valeur = (DISTANCE_VIDE - distance) * 100.0 / (DISTANCE_VIDE - DISTANCE_PLEIN); // conversion de la distance en niveau en %
 }
