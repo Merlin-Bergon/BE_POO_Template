@@ -8,7 +8,7 @@
 
 #include <Servo.h>
 
-class Actionneur // classe mère des Actionneurs
+class Actionneur // classe mère des actionneurs
 {
   protected :
     int broche;    
@@ -16,28 +16,28 @@ class Actionneur // classe mère des Actionneurs
 
   public :
     Actionneur(int b); // constructeur
-    bool getEtat(); // récupère la valeur de l'état dans protected
+    bool getEtat(); // 1 = pompe allumée ou vanne ouverte, 0 sinon
 };
 
 
-class Servomoteur : public Actionneur // Classe fille Servomoteur qui va actionner la vanne pour turbiner l'eau (pour produire)
+class Servomoteur : public Actionneur // le servo sert de vanne : il pince le tuyau pour bloquer l'eau
 {
   private :
-    Servo moteur; // objet de la bibliothèque qui envoie le signal au servo
+    Servo moteur; // objet de la bibliothèque Servo
   public : 
     Servomoteur(int b); // constructeur  
     void init();
-    void ouvrir(); // rotation de 90°
-    void fermer();  //rotation de -90°
+    void ouvrir(); // libère le tuyau
+    void fermer(); // pince le tuyau
 };
 
-class RelaisPompe : public Actionneur // classe fille du relai qui va alimenter la pompe qui va stocker l'eau dans le réservoir amont
+class RelaisPompe : public Actionneur // le relais allume ou coupe la pompe qui remonte l'eau
 {
   public : 
-    RelaisPompe(int b); //constructeur
+    RelaisPompe(int b); // constructeur
     void init();
-    void allumer(); // Pompage
-    void eteindre(); // Pas de pompage
+    void allumer();
+    void eteindre();
 };
 
 #endif

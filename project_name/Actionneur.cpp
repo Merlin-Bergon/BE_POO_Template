@@ -7,12 +7,12 @@
 #include "Actionneur.h"
 
 
-//---------------------------- Actionneur ----------------------------//
+// Actionneur
 
 Actionneur::Actionneur(int b)
 {
   broche = b;
-  etat = 0; // au démarrage l'actionneur est à l'arrêt
+  etat = 0; // à l'arrêt au début
 }
 
 bool Actionneur::getEtat()
@@ -21,7 +21,7 @@ bool Actionneur::getEtat()
 }
 
 
-//-------------------------- Servomoteur --------------------------//
+// Servomoteur
 
 Servomoteur::Servomoteur(int b) : Actionneur(b)
 {
@@ -29,22 +29,22 @@ Servomoteur::Servomoteur(int b) : Actionneur(b)
 
 void Servomoteur::init()
 {
-    moteur.attach(broche); // branche l'objet Servo sur la broche
-    fermer(); // on ferme la vanne au démarrage
+    moteur.attach(broche); // on dit au servo sur quelle broche il est
+    fermer(); // vanne fermée au démarrage
 }
 void Servomoteur::ouvrir()
 {
-    moteur.write(90); // moteur en position 90°
+    moteur.write(20); // angle trouvé en testant, le tuyau n'est plus pincé
     etat = 1;
 }
 void Servomoteur::fermer()
 {
-    moteur.write(0); // moteur en position 0°
+    moteur.write(90); // à 90° le bras écrase le tuyau
     etat = 0;
 }
 
 
-//------------------------- RelaisPompe --------------------------//
+// RelaisPompe
 
 RelaisPompe::RelaisPompe(int b) : Actionneur(b)
 {
@@ -52,8 +52,8 @@ RelaisPompe::RelaisPompe(int b) : Actionneur(b)
 
 void RelaisPompe::init()
 {
-    pinMode(broche, OUTPUT); // la broche envoie un signal au relais
-    eteindre();  // on arrete la pompe au démarrage
+    pinMode(broche, OUTPUT);
+    eteindre(); // pour être sûr que la pompe ne démarre pas toute seule
 }
 
 void RelaisPompe::allumer()
